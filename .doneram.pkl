@@ -177,7 +177,6 @@ tools = new {
     sites = new {
       actionPin("astral-sh/setup-uv", rootCiYml, 1)
       actionPin("astral-sh/setup-uv", rootCanaryYml, 1)
-      actionPin("astral-sh/setup-uv", rootFreshnessYml, 1)
     }
   }
   ["stylua"] = new {
