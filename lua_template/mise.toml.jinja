@@ -29,16 +29,16 @@ description = "Type check with emmylua_check"
 run = "emmylua_check --warnings-as-errors ."
 
 [tools]
-hk = "1.53.0"
+hk = "2.15.0"
 lua = "{{ lua_version }}"
 pkl = "latest"
-stylua = "2.5.2"
-"cargo:selene" = "0.31.0"
+stylua = "2.6.0"
+"cargo:selene" = "0.33.0"
 {%- if use_cz %}
 "pipx:commitizen" = "latest"
 {%- endif %}
 "pipx:toml-sort" = "latest"
-"cargo:emmylua_check" = "0.24.0"
+"cargo:emmylua_check" = "0.25.1"
 {%- else -%}
 [tasks.ci]
 description = "Run all CI checks"
@@ -94,13 +94,13 @@ description = "Type check with emmylua_check"
 run = "emmylua_check --warnings-as-errors ."
 
 [tools]
-hk = "1.53.0"
+hk = "2.15.0"
 pkl = "latest"
-stylua = "2.5.2"
-"cargo:selene" = "0.31.0"
+stylua = "2.6.0"
+"cargo:selene" = "0.33.0"
 {%- if use_cz %}
 "pipx:commitizen" = "latest"
 {%- endif %}
 "pipx:toml-sort" = "latest"
-"cargo:emmylua_check" = "0.24.0"
+"cargo:emmylua_check" = "0.25.1"
 {%- endif %}
