@@ -117,15 +117,9 @@ tools = new {
       }
     }
   }
-  ["emmylua-analyzer-rust"] = new {
-    resolverName = "github:EmmyLuaLs/emmylua-analyzer-rust[exe=emmylua_check]"
-    sites = new {
-      new Config.Site {
-        file = miseToml
-        pattern = #"^"github:EmmyLuaLs/emmylua-analyzer-rust\[exe=emmylua_check\]" = "([\d.]+)""#
-        expect = 2
-      }
-    }
+  ["emmylua_check"] = new {
+    resolverName = "cargo:emmylua_check"
+    sites = new { quotedMisePin("cargo:emmylua_check", 2) }
   }
   ["hk"] = new {
     sites = new {
