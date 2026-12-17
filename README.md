@@ -29,6 +29,7 @@ copier update --trust
 - CI generates all three project types on every push and runs their gates
 - `python3 scripts/canary.py` runs a real `copier update` plus `mise run ci` against downstream repos listed in `scripts/canary_repos.json` (`CANARY_SIBLINGS=1` targets local sibling checkouts)
 - Releases are tagged by commitizen in the bump workflow on pushes to `main`
+- Work is trunk-based: commit small Conventional Commits straight to `main` and push, with no feature branches or pull requests for the maintainer's own changes. The push is the release step, so fetch and rebase before pushing. Contributors other than the maintainer fork the repository and open a pull request
 
 ## License
 
