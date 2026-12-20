@@ -39,7 +39,12 @@ hooks {
     ["pre-commit"] {
         fix = true
         stash = "git"
-        steps = linters
+        steps = new {
+            ...linters
+            ["owner-main-only"] {
+                check = "sh scripts/owner-main-only.sh"
+            }
+        }
     }
     ["pre-push"] {
         steps = linters
