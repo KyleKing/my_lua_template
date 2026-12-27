@@ -18,6 +18,7 @@ local rootCanaryYml = ".github/workflows/canary.yml"
 local rootBumpYml = ".github/workflows/bump_version.yml"
 local rootFreshnessYml = ".github/workflows/freshness.yml"
 local rootMiseToml = "mise.toml"
+local pkgFreshnessYml = "lua_template/.github/workflows/freshness.yml"
 
 /// A bare mise tool key, e.g. `stylua = "2.5.2"`. The template renders one
 /// [tools] block per project_type branch, so most keys appear more than once.
@@ -75,23 +76,33 @@ tools = new {
       actionPin("actions/checkout", rootCiYml, 1)
       actionPin("actions/checkout", rootCanaryYml, 1)
       actionPin("actions/checkout", rootFreshnessYml, 1)
+      actionPin("actions/checkout", pkgFreshnessYml, 2)
       actionPin("actions/checkout", rootBumpYml, 1)
     }
   }
   ["create-github-app-token"] = new {
     resolver = "github-action"
     resolverName = "actions/create-github-app-token"
-    sites = new { actionPin("actions/create-github-app-token", rootFreshnessYml, 1) }
+    sites = new {
+      actionPin("actions/create-github-app-token", rootFreshnessYml, 1)
+      actionPin("actions/create-github-app-token", pkgFreshnessYml, 1)
+    }
   }
   ["create-pull-request"] = new {
     resolver = "github-action"
     resolverName = "peter-evans/create-pull-request"
-    sites = new { actionPin("peter-evans/create-pull-request", rootFreshnessYml, 1) }
+    sites = new {
+      actionPin("peter-evans/create-pull-request", rootFreshnessYml, 1)
+      actionPin("peter-evans/create-pull-request", pkgFreshnessYml, 1)
+    }
   }
   ["doneram"] = new {
     resolver = "github-action"
     resolverName = "kyleking/doneram"
-    sites = new { actionPin("kyleking/doneram", rootFreshnessYml, 1) }
+    sites = new {
+      actionPin("kyleking/doneram", rootFreshnessYml, 1)
+      actionPin("kyleking/doneram", pkgFreshnessYml, 2)
+    }
   }
   ["doneram-schema"] = new {
     resolver = "github-release"
@@ -114,6 +125,11 @@ tools = new {
       new Config.Site {
         file = rootFreshnessYml
         pattern = #"version: v([\d.]+)"#
+      }
+      new Config.Site {
+        file = pkgFreshnessYml
+        pattern = #"version: v([\d.]+)"#
+        expect = 2
       }
     }
   }
@@ -150,6 +166,7 @@ tools = new {
       actionPin("jdx/mise-action", rootCiYml, 1)
       actionPin("jdx/mise-action", rootCanaryYml, 1)
       actionPin("jdx/mise-action", rootFreshnessYml, 1)
+      actionPin("jdx/mise-action", pkgFreshnessYml, 2)
     }
   }
   ["pkl"] = new {

@@ -1,0 +1,11 @@
+// Version literals this project pins in files it owns, checked by doneram.
+//
+// Pins inside generated files (workflows, hk.pkl, mise.toml) are deliberately
+// absent: my_lua_template tracks those and they arrive here through a copier
+// update. What belongs here is everything this project added itself.
+
+amends "package://github.com/kyleking/doneram/releases/download/v3.2.4/doneram@3.2.4#/Config.pkl"
+
+validate = "mise run ci"
+
+tools = new {}
