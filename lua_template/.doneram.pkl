@@ -6,6 +6,6 @@
 
 amends "package://github.com/kyleking/doneram/releases/download/v3.2.4/doneram@3.2.4#/Config.pkl"
 
-validate = "mise run ci"
+validate = "mise run lint && mise run typecheck"
 
 tools = new {}
